@@ -181,7 +181,7 @@ npm run dev      # http://localhost:3000
   </tr>
 </table>
 
-Questions, ideas, or a file LUMIQ reads wrong? Write from the [website](https://lumiq-android.vercel.app/#contact) or [open an issue](https://github.com/Saksham653/LUMIQ/issues/new).
+Did LUMIQ read a number or a date in your file wrong? [Report it here](https://github.com/Saksham653/LUMIQ/issues/new?template=wrong-number.yml): a few rows in the same format are enough, with names and amounts changed. Questions and ideas: write from the [website](https://lumiq-android.vercel.app/#contact).
 
 <br>
 
