@@ -1,0 +1,59 @@
+name: LUMIQ read my file wrong
+description: A number, date or amount in your file that LUMIQ read or answered wrongly.
+title: "Read wrong: "
+labels: ["reads-wrong"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. LUMIQ never uploads your file, so I can only fix what you show me here.
+        **Please don't attach your real file.** A few rows typed out, with names and amounts changed, are enough.
+  - type: input
+    id: question
+    attributes:
+      label: What did you ask?
+      description: The question exactly as you typed it, or the screen you were on (Story, What if, File check).
+      placeholder: What is the total Amount by Item?
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What did LUMIQ show?
+      description: The answer or the number it showed. A screenshot works too (hide anything private).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have been?
+      description: The right number, and how you worked it out if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: rows
+    attributes:
+      label: A few rows like the ones it got wrong
+      description: Keep the format exactly as in your file (₹, Rs. 480/-, (120), 13/10/2026, lakhs...). Change names and amounts.
+      render: text
+      placeholder: |
+        Date,Item,Amount
+        01/02/2026,Atta,"₹1,85,000.50"
+        13/10/2026,Toor dal,(120)
+  - type: dropdown
+    id: format
+    attributes:
+      label: File type
+      options:
+        - CSV
+        - Excel (.xlsx)
+        - Excel (.xls)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and phone
+      description: Your LUMIQ version (2.0.0 if you installed the APK from the website), and your phone model and Android version if you know them.
+      placeholder: LUMIQ 2.0.0, Redmi Note 12, Android 14
