@@ -75,6 +75,7 @@ LUMIQ turns that sheet into answers you can read in one glance:
 | `1,85,000.50` | 1 lakh 85 thousand and 50 paise |
 | `(120)` | minus 120, a return |
 | `13/10/2026` | 13 October 2026 |
+| `13 अक्टूबर 2026`, `१३/१०/२०२६` | 13 October 2026, Hindi months and digits too |
 | `1,5` in a column of `2,75` and `0,9` | one and a half |
 | `01/02/2026` | asks you: 1 February or 2 January? |
 | `Total` on the last row | left out, so your totals never count twice |
