@@ -142,6 +142,33 @@ describe("readNumberCell: every way a cell can be meant", () => {
   });
 });
 
+describe("readNumberCell: money as shops and ledgers in India write them", () => {
+  // [cell, value, negative, currency]: each one a shape seen in real Indian sheets and bills.
+  const cases = [
+    ["₹1,00,000/-", 100000, false, undefined],
+    ["Rs 5,000 /-", 5000, false, "INR"],
+    ["Rs.480/-", 480, false, "INR"],
+    ["2,500 INR", 2500, false, "INR"],
+    ["रु. ४८०", 480, false, "INR"],
+    ["(₹1,20,000)", -120000, true, undefined],
+    ["₹(1,20,000)", -120000, true, undefined],
+    ["-₹500", -500, true, undefined],
+    ["₹-500", -500, true, undefined],
+    ["+₹500", 500, false, undefined],
+  ];
+  it.each(cases)("%s is money worth %d", (cell, value, negative, currency) => {
+    const r = readNumberCell(cell);
+    expect(r).toMatchObject({ kind: "money", symbol: "₹", dot: value, negative });
+    expect(r.currency).toBe(currency);
+  });
+
+  it("reads lakh and crore grouping, in Latin or Hindi digits", () => {
+    expect(readNumberCell("1,00,00,000")).toMatchObject({ dot: 10000000, grouping: "indian" });
+    expect(readNumberCell("12,34,567.89")).toMatchObject({ dot: 1234567.89, grouping: "indian" });
+    expect(readNumberCell("१,२५,०००")).toMatchObject({ dot: 125000, grouping: "indian", system: "devanagari" });
+  });
+});
+
 describe("decideDecimalMark: the column decides", () => {
   it("a comma seen in the column settles it", () => {
     expect(decideDecimalMark(tallyOf(["1,5", "2,75", "3"]))).toMatchObject({ decimal: ",", confidence: "high", reason: "seen" });
