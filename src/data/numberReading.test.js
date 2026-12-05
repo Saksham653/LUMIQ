@@ -217,6 +217,16 @@ describe("readDateCell", () => {
     expect(looksLikeDateText("2011-07")).toBe(true);
   });
 
+  it("reads Hindi month names, in either spelling and with Hindi digits", () => {
+    const iso = ["13 अक्टूबर 2026", "13 अक्तूबर 2026", "5 सितम्बर 26", "5 सितंबर 2026", "१३ अक्टूबर २०२६", "मई 13, 2026", "1-जनवरी-2026"]
+      .map((c) => readDateCell(c)?.iso);
+    expect(iso).toEqual(["2026-10-13", "2026-10-13", "2026-09-05", "2026-09-05", "2026-10-13", "2026-05-13", "2026-01-01"]);
+    expect(readDateCell("फ़रवरी 2026")).toMatchObject({ iso: "2026-02", precision: "month" });
+    expect(readDateCell("फरवरी 2026")).toMatchObject({ iso: "2026-02", precision: "month" });
+    expect(readDateCell("31 फरवरी 2026")).toBeNull();
+    expect(readDateCell("13 कार्तिक 2026")).toBeNull();
+  });
+
   it("refuses what is not a real date", () => {
     for (const cell of ["Jan", "W1", "2024-Q1", "31/13/2024", "31/02/2024", "2024-13-45", "12/2024", "Q1 2024", "5 Foo 2024", "31/01-2024", "1,234", ""]) {
       expect(readDateCell(cell)).toBeNull();

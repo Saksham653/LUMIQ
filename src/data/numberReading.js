@@ -500,6 +500,22 @@ function clock(h, min, sec, half) {
 
 const monthOf = (word) => MONTHS[String(word).toLowerCase()];
 
+// Month names as sheets made in Hindi write them ("13 अक्टूबर 2026", "फ़रवरी 2026"), with the common spellings
+// of each. They are turned into the English short name before the shapes below are tried, so every shape that
+// takes "Oct" takes "अक्टूबर" too. The nukta is dropped first, so फ़रवरी and फरवरी are the same word.
+const HINDI_MONTHS = {
+  जनवरी: "Jan", फरवरी: "Feb", मार्च: "Mar", अप्रैल: "Apr", अप्रेल: "Apr", मई: "May", जून: "Jun", जुलाई: "Jul",
+  अगस्त: "Aug", सितंबर: "Sep", सितम्बर: "Sep", अक्टूबर: "Oct", अक्तूबर: "Oct", नवंबर: "Nov", नवम्बर: "Nov",
+  दिसंबर: "Dec", दिसम्बर: "Dec",
+};
+const HINDI_MONTH_RE = new RegExp(Object.keys(HINDI_MONTHS).sort((x, y) => y.length - x.length).join("|"), "g");
+const DEVANAGARI_RE = /[\u0900-\u097F]/;
+
+function withEnglishMonths(s) {
+  if (!DEVANAGARI_RE.test(s)) return s;
+  return s.replace(/\u095E/g, "\u092B").replace(/\u093C/g, "").replace(HINDI_MONTH_RE, (word) => HINDI_MONTHS[word]);
+}
+
 /**
  * One cell as a date, or null.
  *   form "fixed"    the date is certain: `iso` is "2024-01-31" (or "2024-01"
@@ -516,7 +532,7 @@ const monthOf = (word) => MONTHS[String(word).toLowerCase()];
  */
 export function readDateCell(raw, pivot = DEFAULT_PIVOT) {
   if (typeof raw !== "string") return null;
-  const s = normalizeCellText(raw).trim().replace(/\s+/g, " ");
+  const s = withEnglishMonths(normalizeCellText(raw).trim().replace(/\s+/g, " "));
   if (!s || s.length > 40 || !/\d/.test(s)) return null;
   // Every date shape starts with a digit or with a month name: "Cust 7" or
   // "R2" are turned away here, before the slower shapes below.
